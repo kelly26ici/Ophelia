@@ -1,0 +1,21 @@
+[project]
+name = "ophelia"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "composio>=0.36.0",
+    "langchain-google-genai>=4.6.0",
+    "langchain[mcp]>=1.5.2",
+    "langmem>=0.0.30",
+    "pydantic-settings>=2.16.4",
+    "pydantic[email]>=2.14.4",
+]
+
+[project.scripts]
+ophelia = "ophelia:main"
+
+[build-system]
+requires = ["uv_build>=0.13.8,<0.14.0"]
+build-backend = "uv_build"
