@@ -1,0 +1,3 @@
+DEFAULT_EMBEDDING_MODEL = "google_genai:gemini-embedding-001"
+DEFAULT_EMBEDDING_DIMS = 3072
+MEMORY_NAMESPACE_PREFIX = "memories"
