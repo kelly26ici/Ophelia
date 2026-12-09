@@ -1,5 +1,6 @@
 from ophelia.config import constants, prompts
 from ophelia.config.settings import (
+    AuthSettings,
     ComposioSettings,
     DatabaseSettings,
     LangSmithSettings,
@@ -8,12 +9,11 @@ from ophelia.config.settings import (
     NvidiaSettings,
     ServerSettings,
     Settings,
-    UserProfile,
-    WorkspaceSettings,
     load_settings,
 )
 
 __all__ = [
+    "AuthSettings",
     "ComposioSettings",
     "DatabaseSettings",
     "LangSmithSettings",
@@ -22,8 +22,6 @@ __all__ = [
     "NvidiaSettings",
     "ServerSettings",
     "Settings",
-    "UserProfile",
-    "WorkspaceSettings",
     "constants",
     "load_settings",
     "prompts",
