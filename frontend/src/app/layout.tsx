@@ -11,8 +11,8 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Agent Chat",
-  description: "Agent Chat UX by LangChain",
+  title: "Ophelia",
+  description: "Multi-user LangChain & LangMem assistant",
 };
 
 export default function RootLayout({

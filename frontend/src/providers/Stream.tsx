@@ -149,8 +149,8 @@ export const StreamProvider: React.FC<{ children: ReactNode }> = ({
 }) => {
   // Get environment variables
   const envApiUrl: string | undefined = process.env.NEXT_PUBLIC_API_URL;
-  const envAssistantId: string | undefined =
-    process.env.NEXT_PUBLIC_ASSISTANT_ID;
+  const envAssistantId: string =
+    process.env.NEXT_PUBLIC_ASSISTANT_ID || "ophelia";
   const envAuthScheme: string | undefined = process.env.NEXT_PUBLIC_AUTH_SCHEME;
 
   // Use URL params with env var fallbacks
