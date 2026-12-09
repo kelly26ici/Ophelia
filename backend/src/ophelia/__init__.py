@@ -1,3 +1,3 @@
-from ophelia.main import main, run_cli
+from ophelia.main import app, main
 
-__all__ = ["main", "run_cli"]
+__all__ = ["app", "main"]

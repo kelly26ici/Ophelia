@@ -1,4 +1,9 @@
-from ophelia.config.constants.agent import APP_NAME, DEFAULT_MODEL, DEFAULT_THREAD_ID
+from ophelia.config.constants.agent import (
+    APP_NAME,
+    ASSISTANT_ID,
+    DEFAULT_MODEL,
+    DEFAULT_THREAD_ID,
+)
 from ophelia.config.constants.mcp import (
     ALL_WORKSPACE_SERVICES,
     COMPOSIO_WHATSAPP_TOOLKIT,
@@ -15,6 +20,7 @@ from ophelia.config.constants.memory import (
 __all__ = [
     "ALL_WORKSPACE_SERVICES",
     "APP_NAME",
+    "ASSISTANT_ID",
     "COMPOSIO_WHATSAPP_TOOLKIT",
     "DEFAULT_EMBEDDING_DIMS",
     "DEFAULT_EMBEDDING_MODEL",

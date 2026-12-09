@@ -1,9 +1,10 @@
-from pydantic import BaseModel, EmailStr, Field, HttpUrl, SecretStr, field_validator
+from pydantic import BaseModel, EmailStr, Field, HttpUrl, PostgresDsn, SecretStr, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 from ophelia.config.constants import (
     ALL_WORKSPACE_SERVICES,
     APP_NAME,
+    ASSISTANT_ID,
     COMPOSIO_WHATSAPP_TOOLKIT,
     DEFAULT_EMBEDDING_DIMS,
     DEFAULT_EMBEDDING_MODEL,
@@ -31,6 +32,18 @@ class MemorySettings(BaseModel):
     embedding_model: str = DEFAULT_EMBEDDING_MODEL
     embedding_dims: int = Field(default=DEFAULT_EMBEDDING_DIMS, ge=1)
     namespace_prefix: str = MEMORY_NAMESPACE_PREFIX
+
+
+class DatabaseSettings(BaseModel):
+    url: PostgresDsn
+    pool_min_size: int = Field(default=1, ge=1)
+    pool_max_size: int = Field(default=10, ge=1)
+
+
+class ServerSettings(BaseModel):
+    host: str = "0.0.0.0"
+    port: int = Field(default=8000, ge=1, le=65535)
+    cors_origins: list[str] = Field(default_factory=lambda: ["*"])
 
 
 class ComposioSettings(BaseModel):
@@ -70,10 +83,13 @@ class Settings(BaseSettings):
     )
 
     app_name: str = APP_NAME
+    assistant_id: str = ASSISTANT_ID
     debug: bool = False
     user: UserProfile
     model: ModelSettings = Field(default_factory=ModelSettings)
     memory: MemorySettings = Field(default_factory=MemorySettings)
+    database: DatabaseSettings
+    server: ServerSettings = Field(default_factory=ServerSettings)
     composio: ComposioSettings
     workspace: WorkspaceSettings = Field(default_factory=WorkspaceSettings)
     maps: MapsSettings

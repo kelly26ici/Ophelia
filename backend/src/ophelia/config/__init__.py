@@ -1,9 +1,11 @@
 from ophelia.config import constants, prompts
 from ophelia.config.settings import (
     ComposioSettings,
+    DatabaseSettings,
     MapsSettings,
     MemorySettings,
     ModelSettings,
+    ServerSettings,
     Settings,
     UserProfile,
     WorkspaceSettings,
@@ -12,9 +14,11 @@ from ophelia.config.settings import (
 
 __all__ = [
     "ComposioSettings",
+    "DatabaseSettings",
     "MapsSettings",
     "MemorySettings",
     "ModelSettings",
+    "ServerSettings",
     "Settings",
     "UserProfile",
     "WorkspaceSettings",
