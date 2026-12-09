@@ -4,14 +4,15 @@ from ophelia.config.constants.agent import (
     DEFAULT_MODEL,
     DEFAULT_THREAD_ID,
 )
+from ophelia.config.constants.auth import DEFAULT_JWT_ALGORITHMS
 from ophelia.config.constants.langsmith import (
     DEFAULT_LANGSMITH_ENDPOINT,
     DEFAULT_LANGSMITH_PROJECT,
 )
 from ophelia.config.constants.mcp import (
-    ALL_WORKSPACE_SERVICES,
+    COMPOSIO_TOOLKITS,
     COMPOSIO_WHATSAPP_TOOLKIT,
-    GOOGLE_WORKSPACE_MCP_URLS,
+    COMPOSIO_WORKSPACE_TOOLKITS,
     MAPS_API_KEY_HEADER,
     MAPS_MCP_URL,
 )
@@ -22,17 +23,18 @@ from ophelia.config.constants.memory import (
 )
 
 __all__ = [
-    "ALL_WORKSPACE_SERVICES",
     "APP_NAME",
     "ASSISTANT_ID",
+    "COMPOSIO_TOOLKITS",
     "COMPOSIO_WHATSAPP_TOOLKIT",
+    "COMPOSIO_WORKSPACE_TOOLKITS",
     "DEFAULT_EMBEDDING_DIMS",
     "DEFAULT_EMBEDDING_MODEL",
+    "DEFAULT_JWT_ALGORITHMS",
     "DEFAULT_LANGSMITH_ENDPOINT",
     "DEFAULT_LANGSMITH_PROJECT",
     "DEFAULT_MODEL",
     "DEFAULT_THREAD_ID",
-    "GOOGLE_WORKSPACE_MCP_URLS",
     "MAPS_API_KEY_HEADER",
     "MAPS_MCP_URL",
     "MEMORY_NAMESPACE_PREFIX",

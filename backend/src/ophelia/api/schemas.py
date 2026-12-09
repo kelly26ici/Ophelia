@@ -82,3 +82,21 @@ class MemoryItemSchema(BaseModel):
     value: dict[str, Any]
     created_at: datetime
     updated_at: datetime
+
+
+class ToolkitConnectionSchema(BaseModel):
+    slug: str
+    name: str
+    is_connected: bool
+    is_no_auth: bool = False
+    logo: str | None = None
+
+
+class AuthorizeRequest(BaseModel):
+    callback_url: str | None = None
+
+
+class AuthorizeResponseSchema(BaseModel):
+    toolkit: str
+    connection_id: str
+    redirect_url: str | None = None

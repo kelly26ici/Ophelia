@@ -23,6 +23,7 @@ CREATE INDEX IF NOT EXISTS idx_ophelia_threads_user_updated
 CREATE TABLE IF NOT EXISTS ophelia_runs (
     run_id TEXT PRIMARY KEY,
     thread_id TEXT NOT NULL REFERENCES ophelia_threads(thread_id) ON DELETE CASCADE,
+    user_id TEXT NOT NULL,
     assistant_id TEXT NOT NULL DEFAULT 'ophelia',
     status TEXT NOT NULL DEFAULT 'pending',
     metadata JSONB NOT NULL DEFAULT '{}'::jsonb,

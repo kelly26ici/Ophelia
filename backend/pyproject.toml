@@ -15,6 +15,7 @@ dependencies = [
     "psycopg[binary,pool]>=3.3.10",
     "pydantic-settings>=2.16.4",
     "pydantic[email]>=2.14.4",
+    "pyjwt[crypto]>=2.10.0",
     "uvicorn[standard]>=0.56.0",
 ]
 
@@ -24,3 +25,9 @@ ophelia = "ophelia:main"
 [build-system]
 requires = ["uv_build>=0.13.8,<0.14.0"]
 build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "pytest-asyncio>=1.5.0",
+]

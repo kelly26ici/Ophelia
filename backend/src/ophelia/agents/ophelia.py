@@ -1,5 +1,7 @@
 import os
 
+from composio import AsyncComposio
+from composio.core.models.tool_router import ToolRouterSessionWithMcp
 from langchain.agents import create_agent
 from langchain_nvidia_ai_endpoints import ChatNVIDIA
 from langgraph.graph.state import CompiledStateGraph
@@ -8,7 +10,7 @@ from langgraph.types import Checkpointer
 
 from ophelia.agents.schemas import AgentInput
 from ophelia.config import Settings, prompts
-from ophelia.tools import build_memory_tools, load_mcp_tools
+from ophelia.tools import build_memory_tools, load_user_mcp_tools
 
 
 def configure_langsmith(settings: Settings) -> None:
@@ -41,12 +43,15 @@ def build_chat_model(settings: Settings) -> ChatNVIDIA:
 async def build_ophelia_agent(
     settings: Settings,
     *,
+    composio: AsyncComposio,
+    user_id: str,
     store: BaseStore,
     checkpointer: Checkpointer,
-) -> CompiledStateGraph:
+) -> tuple[ToolRouterSessionWithMcp, CompiledStateGraph]:
     configure_langsmith(settings)
-    tools = [*build_memory_tools(settings), *await load_mcp_tools(settings)]
-    return create_agent(
+    session, mcp_tools = await load_user_mcp_tools(composio, settings, user_id)
+    tools = [*build_memory_tools(settings), *mcp_tools]
+    agent = create_agent(
         model=build_chat_model(settings),
         tools=tools,
         system_prompt=prompts.SYSTEM_PROMPT,
@@ -55,6 +60,7 @@ async def build_ophelia_agent(
         name=settings.app_name,
         debug=settings.debug,
     )
+    return session, agent
 
 
 async def run_turn(agent: CompiledStateGraph, payload: AgentInput) -> str:

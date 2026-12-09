@@ -1,26 +1,26 @@
-from pydantic import BaseModel, EmailStr, Field, HttpUrl, PostgresDsn, SecretStr, field_validator
+from pydantic import BaseModel, Field, HttpUrl, PostgresDsn, SecretStr, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 from ophelia.config.constants import (
-    ALL_WORKSPACE_SERVICES,
     APP_NAME,
     ASSISTANT_ID,
-    COMPOSIO_WHATSAPP_TOOLKIT,
+    COMPOSIO_TOOLKITS,
     DEFAULT_EMBEDDING_DIMS,
     DEFAULT_EMBEDDING_MODEL,
+    DEFAULT_JWT_ALGORITHMS,
     DEFAULT_LANGSMITH_ENDPOINT,
     DEFAULT_LANGSMITH_PROJECT,
     DEFAULT_MODEL,
-    GOOGLE_WORKSPACE_MCP_URLS,
     MAPS_MCP_URL,
     MEMORY_NAMESPACE_PREFIX,
 )
 
 
-class UserProfile(BaseModel):
-    user_id: str = Field(min_length=1)
-    email: EmailStr
-    name: str | None = None
+class AuthSettings(BaseModel):
+    jwks_url: HttpUrl
+    issuer: str | None = None
+    audience: str | None = None
+    algorithms: list[str] = Field(default_factory=lambda: list(DEFAULT_JWT_ALGORITHMS))
 
 
 class NvidiaSettings(BaseModel):
@@ -55,28 +55,20 @@ class DatabaseSettings(BaseModel):
 class ServerSettings(BaseModel):
     host: str = "0.0.0.0"
     port: int = Field(default=8000, ge=1, le=65535)
-    cors_origins: list[str] = Field(default_factory=lambda: ["*"])
+    cors_origins: list[str] = Field(default_factory=lambda: ["http://localhost:3000"])
 
 
 class ComposioSettings(BaseModel):
     api_key: SecretStr
-    whatsapp_toolkit: str = COMPOSIO_WHATSAPP_TOOLKIT
+    toolkits: list[str] = Field(default_factory=lambda: list(COMPOSIO_TOOLKITS))
     manage_connections: bool = True
+    callback_url: HttpUrl | None = None
 
-
-class WorkspaceSettings(BaseModel):
-    services: list[str] = Field(default_factory=lambda: list(ALL_WORKSPACE_SERVICES))
-    oauth_client_id: str | None = None
-    oauth_client_secret: SecretStr | None = None
-    access_token: SecretStr | None = None
-    self_mode: bool = False
-
-    @field_validator("services")
+    @field_validator("toolkits")
     @classmethod
-    def validate_services(cls, value: list[str]) -> list[str]:
-        unknown = [service for service in value if service not in GOOGLE_WORKSPACE_MCP_URLS]
-        if unknown:
-            raise ValueError(f"Unknown Google Workspace MCP services: {unknown}")
+    def validate_toolkits(cls, value: list[str]) -> list[str]:
+        if not value:
+            raise ValueError("At least one Composio toolkit must be enabled")
         return value
 
 
@@ -97,14 +89,13 @@ class Settings(BaseSettings):
     app_name: str = APP_NAME
     assistant_id: str = ASSISTANT_ID
     debug: bool = False
-    user: UserProfile
+    auth: AuthSettings
     nvidia: NvidiaSettings
     langsmith: LangSmithSettings = Field(default_factory=LangSmithSettings)
     memory: MemorySettings = Field(default_factory=MemorySettings)
     database: DatabaseSettings
     server: ServerSettings = Field(default_factory=ServerSettings)
     composio: ComposioSettings
-    workspace: WorkspaceSettings = Field(default_factory=WorkspaceSettings)
     maps: MapsSettings
 
 
