@@ -4,6 +4,10 @@ from ophelia.config.constants.agent import (
     DEFAULT_MODEL,
     DEFAULT_THREAD_ID,
 )
+from ophelia.config.constants.langsmith import (
+    DEFAULT_LANGSMITH_ENDPOINT,
+    DEFAULT_LANGSMITH_PROJECT,
+)
 from ophelia.config.constants.mcp import (
     ALL_WORKSPACE_SERVICES,
     COMPOSIO_WHATSAPP_TOOLKIT,
@@ -24,6 +28,8 @@ __all__ = [
     "COMPOSIO_WHATSAPP_TOOLKIT",
     "DEFAULT_EMBEDDING_DIMS",
     "DEFAULT_EMBEDDING_MODEL",
+    "DEFAULT_LANGSMITH_ENDPOINT",
+    "DEFAULT_LANGSMITH_PROJECT",
     "DEFAULT_MODEL",
     "DEFAULT_THREAD_ID",
     "GOOGLE_WORKSPACE_MCP_URLS",

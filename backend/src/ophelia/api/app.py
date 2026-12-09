@@ -4,7 +4,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from ophelia.agents import build_ophelia_agent, export_model_keys
+from ophelia.agents import build_ophelia_agent, configure_langsmith
 from ophelia.api.routes import (
     assistants_router,
     health_router,
@@ -20,7 +20,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     @asynccontextmanager
     async def lifespan(app: FastAPI) -> AsyncIterator[None]:
         cfg = settings or load_settings()
-        export_model_keys(cfg)
+        configure_langsmith(cfg)
         pool = create_pool(cfg)
         await pool.open()
         try:

@@ -1,3 +1,3 @@
-DEFAULT_EMBEDDING_MODEL = "google_genai:gemini-embedding-001"
-DEFAULT_EMBEDDING_DIMS = 3072
+DEFAULT_EMBEDDING_MODEL = "nvidia/llama-nemotron-embed-1b-v2"
+DEFAULT_EMBEDDING_DIMS = 1024
 MEMORY_NAMESPACE_PREFIX = "memories"

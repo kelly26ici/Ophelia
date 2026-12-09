@@ -59,10 +59,17 @@ async def _stream_response(request: Request, thread_id: str | None, body: RunStr
     graph_input: Any = Command(**body.command) if body.command else body.input
     config = {
         **body.config,
+        "run_id": run_id,
         "configurable": {
             **body.config.get("configurable", {}),
             "thread_id": resolved_thread_id,
             "user_id": settings.user.user_id,
+        },
+        "metadata": {
+            "thread_id": resolved_thread_id,
+            "user_id": settings.user.user_id,
+            "model": settings.nvidia.chat_model,
+            **body.metadata,
         },
     }
 

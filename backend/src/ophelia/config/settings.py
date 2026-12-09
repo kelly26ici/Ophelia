@@ -8,6 +8,8 @@ from ophelia.config.constants import (
     COMPOSIO_WHATSAPP_TOOLKIT,
     DEFAULT_EMBEDDING_DIMS,
     DEFAULT_EMBEDDING_MODEL,
+    DEFAULT_LANGSMITH_ENDPOINT,
+    DEFAULT_LANGSMITH_PROJECT,
     DEFAULT_MODEL,
     GOOGLE_WORKSPACE_MCP_URLS,
     MAPS_MCP_URL,
@@ -21,16 +23,26 @@ class UserProfile(BaseModel):
     name: str | None = None
 
 
-class ModelSettings(BaseModel):
-    name: str = DEFAULT_MODEL
-    google_api_key: SecretStr | None = None
-    openai_api_key: SecretStr | None = None
-    anthropic_api_key: SecretStr | None = None
+class NvidiaSettings(BaseModel):
+    api_key: SecretStr
+    chat_model: str = DEFAULT_MODEL
+    base_url: HttpUrl | None = None
+    temperature: float = Field(default=0.2, ge=0.0, le=2.0)
+
+
+class LangSmithSettings(BaseModel):
+    tracing: bool = True
+    api_key: SecretStr | None = None
+    endpoint: HttpUrl = HttpUrl(DEFAULT_LANGSMITH_ENDPOINT)
+    project: str = DEFAULT_LANGSMITH_PROJECT
+    workspace_id: str | None = None
+    agent_id: str | None = None
+    agent_environment: str | None = None
 
 
 class MemorySettings(BaseModel):
     embedding_model: str = DEFAULT_EMBEDDING_MODEL
-    embedding_dims: int = Field(default=DEFAULT_EMBEDDING_DIMS, ge=1)
+    embedding_dims: int = Field(default=DEFAULT_EMBEDDING_DIMS, ge=1, le=2048)
     namespace_prefix: str = MEMORY_NAMESPACE_PREFIX
 
 
@@ -86,7 +98,8 @@ class Settings(BaseSettings):
     assistant_id: str = ASSISTANT_ID
     debug: bool = False
     user: UserProfile
-    model: ModelSettings = Field(default_factory=ModelSettings)
+    nvidia: NvidiaSettings
+    langsmith: LangSmithSettings = Field(default_factory=LangSmithSettings)
     memory: MemorySettings = Field(default_factory=MemorySettings)
     database: DatabaseSettings
     server: ServerSettings = Field(default_factory=ServerSettings)
