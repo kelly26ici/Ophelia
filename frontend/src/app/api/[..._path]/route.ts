@@ -1,11 +1,63 @@
-import { initApiPassthrough } from "langgraph-nextjs-api-passthrough";
+import { auth } from "@/lib/auth";
+import { NextRequest, NextResponse } from "next/server";
 
-// This file acts as a proxy for requests to your LangGraph server.
-// Read the [Going to Production](https://github.com/langchain-ai/agent-chat-ui?tab=readme-ov-file#going-to-production) section for more information.
+export const runtime = "nodejs";
 
-export const { GET, POST, PUT, PATCH, DELETE, OPTIONS, runtime } =
-  initApiPassthrough({
-    apiUrl: process.env.LANGGRAPH_API_URL ?? "remove-me", // default, if not defined it will attempt to read process.env.LANGGRAPH_API_URL
-    apiKey: process.env.LANGSMITH_API_KEY ?? "remove-me", // default, if not defined it will attempt to read process.env.LANGSMITH_API_KEY
-    runtime: "edge", // default
+async function proxy(
+  req: NextRequest,
+  context: { params: Promise<{ _path: string[] }> },
+): Promise<Response> {
+  const apiUrl = process.env.LANGGRAPH_API_URL;
+  if (!apiUrl) {
+    return NextResponse.json(
+      { error: "LANGGRAPH_API_URL is not configured" },
+      { status: 500 },
+    );
+  }
+
+  let token: string | undefined;
+  try {
+    const res = await auth.api.getToken({ headers: req.headers });
+    token = res?.token;
+  } catch {
+    token = undefined;
+  }
+  if (!token) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
+
+  const { _path } = await context.params;
+  const target = `${apiUrl.replace(/\/$/, "")}/${_path.join("/")}${req.nextUrl.search}`;
+
+  const headers = new Headers(req.headers);
+  headers.delete("host");
+  headers.delete("cookie");
+  headers.set("authorization", `Bearer ${token}`);
+
+  const hasBody = !["GET", "HEAD"].includes(req.method);
+  const upstream = await fetch(target, {
+    method: req.method,
+    headers,
+    body: hasBody ? req.body : undefined,
+    ...(hasBody ? ({ duplex: "half" } as Record<string, unknown>) : {}),
   });
+
+  const responseHeaders = new Headers(upstream.headers);
+  responseHeaders.delete("content-encoding");
+  responseHeaders.delete("content-length");
+
+  return new Response(upstream.body, {
+    status: upstream.status,
+    statusText: upstream.statusText,
+    headers: responseHeaders,
+  });
+}
+
+export {
+  proxy as GET,
+  proxy as POST,
+  proxy as PUT,
+  proxy as PATCH,
+  proxy as DELETE,
+  proxy as OPTIONS,
+};

@@ -1,5 +1,8 @@
 # Database (Neon Postgres)
 
-Run [001_init.sql](migrations/001_init.sql) in Neon SQL Editor (or let the backend apply it on startup).
+Run migrations in order in Neon SQL Editor:
 
-`AsyncPostgresSaver.setup()` and `AsyncPostgresStore.setup()` provision LangGraph checkpoint and LangMem store tables on first boot.
+1. [001_init.sql](migrations/001_init.sql) — `pgvector`, `ophelia_threads`, `ophelia_runs`
+2. [002_better_auth.sql](migrations/002_better_auth.sql) — Better Auth `user`, `session`, `account`, `verification`, `jwks`
+
+`AsyncPostgresSaver.setup()` and `AsyncPostgresStore.setup()` provision LangGraph checkpoint and LangMem store tables on backend startup.
