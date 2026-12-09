@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: ophelia-backend
+    runtime: python
+    rootDir: backend
+    buildCommand: pip install uv && uv sync --frozen
+    startCommand: uv run uvicorn ophelia.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.16
+      - key: OPHELIA_DATABASE__URL
+        sync: false
+      - key: OPHELIA_USER__USER_ID
+        sync: false
+      - key: OPHELIA_USER__EMAIL
+        sync: false
+      - key: OPHELIA_MODEL__GOOGLE_API_KEY
+        sync: false
+      - key: OPHELIA_COMPOSIO__API_KEY
+        sync: false
+      - key: OPHELIA_MAPS__API_KEY
+        sync: false
+      - key: OPHELIA_WORKSPACE__ACCESS_TOKEN
+        sync: false

@@ -5,13 +5,12 @@ from langgraph.graph.state import CompiledStateGraph
 from langgraph.store.base import BaseStore
 from langgraph.types import Checkpointer
 
-from ophelia.agents.memory import build_checkpointer, build_memory_store
 from ophelia.agents.schemas import AgentInput
 from ophelia.config import Settings, prompts
 from ophelia.tools import build_memory_tools, load_mcp_tools
 
 
-def _export_model_keys(settings: Settings) -> None:
+def export_model_keys(settings: Settings) -> None:
     key_map = {
         "GOOGLE_API_KEY": settings.model.google_api_key,
         "OPENAI_API_KEY": settings.model.openai_api_key,
@@ -25,17 +24,17 @@ def _export_model_keys(settings: Settings) -> None:
 async def build_ophelia_agent(
     settings: Settings,
     *,
-    store: BaseStore | None = None,
-    checkpointer: Checkpointer | None = None,
+    store: BaseStore,
+    checkpointer: Checkpointer,
 ) -> CompiledStateGraph:
-    _export_model_keys(settings)
+    export_model_keys(settings)
     tools = [*build_memory_tools(settings), *await load_mcp_tools(settings)]
     return create_agent(
         model=settings.model.name,
         tools=tools,
         system_prompt=prompts.SYSTEM_PROMPT,
-        store=store or build_memory_store(settings),
-        checkpointer=checkpointer or build_checkpointer(),
+        store=store,
+        checkpointer=checkpointer,
         name=settings.app_name,
         debug=settings.debug,
     )
