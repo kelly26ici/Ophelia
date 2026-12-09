@@ -15,7 +15,9 @@ services:
         sync: false
       - key: OPHELIA_USER__EMAIL
         sync: false
-      - key: OPHELIA_MODEL__GOOGLE_API_KEY
+      - key: OPHELIA_NVIDIA__API_KEY
+        sync: false
+      - key: OPHELIA_LANGSMITH__API_KEY
         sync: false
       - key: OPHELIA_COMPOSIO__API_KEY
         sync: false

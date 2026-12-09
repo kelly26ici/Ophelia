@@ -2,9 +2,10 @@ from ophelia.config import constants, prompts
 from ophelia.config.settings import (
     ComposioSettings,
     DatabaseSettings,
+    LangSmithSettings,
     MapsSettings,
     MemorySettings,
-    ModelSettings,
+    NvidiaSettings,
     ServerSettings,
     Settings,
     UserProfile,
@@ -15,9 +16,10 @@ from ophelia.config.settings import (
 __all__ = [
     "ComposioSettings",
     "DatabaseSettings",
+    "LangSmithSettings",
     "MapsSettings",
     "MemorySettings",
-    "ModelSettings",
+    "NvidiaSettings",
     "ServerSettings",
     "Settings",
     "UserProfile",
