@@ -1,8 +1,5 @@
 "use client";
 
-import { createAuthClient } from "better-auth/react";
-import { jwtClient } from "better-auth/client/plugins";
+import { createAuthClient } from "@neon/auth/next";
 
-export const authClient = createAuthClient({
-  plugins: [jwtClient()],
-});
+export const authClient = createAuthClient();
