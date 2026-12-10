@@ -17,8 +17,12 @@ async function proxy(
 
   let token: string | undefined;
   try {
-    const res = await auth.api.getToken({ headers: req.headers });
-    token = res?.token;
+    const tokenEndpoint = auth.token as () => Promise<{
+      data?: { token?: string } | null;
+      error?: unknown;
+    }>;
+    const { data, error } = await tokenEndpoint();
+    if (!error && typeof data?.token === "string") token = data.token;
   } catch {
     token = undefined;
   }
